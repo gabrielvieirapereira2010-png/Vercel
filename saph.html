@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saph | Bio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #0f0f0f;
+            overflow-x: hidden;
+        }
+
+        /* Shared Background Variables */
+        :root {
+            --bg-url: url('https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=2070&auto=format&fit=crop');
+        }
+
+        /* Background Animation */
+        .bg-image {
+            background-image: var(--bg-url);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            filter: grayscale(100%) contrast(110%) brightness(0.6);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            transition: transform 10s ease;
+        }
+
+        body:hover .bg-image {
+            transform: scale(1.02);
+        }
+
+        /* Main Card */
+        .glass-card {
+            background: rgba(20, 20, 20, 0.15);
+            backdrop-filter: blur(50px) saturate(180%);
+            -webkit-backdrop-filter: blur(50px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        /* --- LIQUID GLASS PRESET (Based on image_188931.png) --- */
+        /* Configured for: High Brightness, Mid Diffusion, Subtle Refraction */
+
+        .glass-surface {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            border-radius: 9999px;
+            /* Pill shape */
+            text-decoration: none;
+
+            /* Brightness: Higher transparency with a white gradient wash */
+            background: linear-gradient(145deg,
+                    rgba(255, 255, 255, 0.12) 0%,
+                    rgba(255, 255, 255, 0.02) 100%);
+
+            /* Diffusion: Smooth, high-quality blur (approx 16px based on image) */
+            backdrop-filter: blur(16px) saturate(120%);
+            -webkit-backdrop-filter: blur(16px) saturate(120%);
+
+            /* Edge Definition */
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-top: 1px solid rgba(255, 255, 255, 0.4);
+            /* Catching top light */
+
+            /* Refraction & Volume:
+               1. Strong inner top-left highlight (The "Liquid" Glint)
+               2. Soft inner glow (Diffusion)
+               3. Bottom-right dark shadow (Refraction/Density)
+               4. Soft drop shadow
+            */
+            box-shadow:
+                inset 1px 1px 2px 0 rgba(255, 255, 255, 0.5),
+                /* Sharp Glint */
+                inset 0 0 24px rgba(255, 255, 255, 0.05),
+                /* Inner Diffusion */
+                inset -2px -2px 8px rgba(0, 0, 0, 0.1),
+                /* Refraction Shadow */
+                0 8px 20px -2px rgba(0, 0, 0, 0.15);
+            /* Drop Shadow */
+        }
+
+        .glass-surface__content {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Hover Effect - Activates the "Liquid" movement */
+        .glass-surface:hover {
+            transform: translateY(-2px) scale(1.015);
+
+            /* Brightness Boost on Hover */
+            background: linear-gradient(145deg,
+                    rgba(255, 255, 255, 0.18) 0%,
+                    rgba(255, 255, 255, 0.05) 100%);
+
+            border-color: rgba(255, 255, 255, 0.3);
+
+            /* Enhanced Refraction/Glow */
+            box-shadow:
+                inset 1px 1px 4px 0 rgba(255, 255, 255, 0.7),
+                inset 0 0 30px rgba(255, 255, 255, 0.1),
+                0 12px 30px -4px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Focus State */
+        .glass-surface:focus-visible {
+            outline: 2px solid white;
+            outline-offset: 2px;
+        }
+
+        /* --- SCREEN WARNING OVERLAY --- */
+        #screen-warning {
+            display: none;
+            /* Hidden by default */
+        }
+
+        /* Triggers when height is < 600px OR width is < 360px */
+        @media screen and (max-height: 600px),
+        screen and (max-width: 360px) {
+            #screen-warning {
+                display: flex;
+                position: fixed;
+                inset: 0;
+                background-color: #000000;
+                z-index: 99999;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                padding: 2rem;
+            }
+
+            /* Hide the main scrollbar when warning is active */
+            body {
+                overflow: hidden;
+            }
+        }
+
+        /* --- ANIMATIONS --- */
+        .animate-in {
+            animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .delay-100 {
+            animation-delay: 0.1s;
+        }
+
+        .delay-200 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-300 {
+            animation-delay: 0.3s;
+        }
+
+        .mono-text {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Copy tooltip */
+        .tooltip {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            opacity: 0;
+            transition: opacity 0.2s;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        .show-tooltip {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body
+    class="text-white min-h-screen flex flex-col items-center justify-center p-4 relative selection:bg-gray-500 selection:text-white">
+
+    <!-- Screen Too Small Warning Overlay -->
+    <div id="screen-warning">
+        <h1 class="text-xl font-normal text-gray-400 mb-6">saph</h1>
+        <div class="flex items-center gap-3 text-gray-500 text-sm md:text-base font-light">
+            <i data-lucide="loader-2" class="w-4 h-4 animate-spin text-gray-400"></i>
+            <span>uhhhh unable to load fix reason: screen too small pls fix make window taller or zoom out or smth idk
+                pls fix</span>
+        </div>
+    </div>
+
+    <!-- SVG Filter (Optional use, keeping for structure if needed later) -->
+    <svg style="position: absolute; width: 0; height: 0; pointer-events: none;">
+        <defs>
+            <filter id="glass-filter">
+                <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="3" stitchTiles="stitch" />
+                <feGaussianBlur stdDeviation="0.8" />
+                <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 15 -7" />
+                <feComposite in="SourceGraphic" operator="in" />
+            </filter>
+        </defs>
+    </svg>
+
+    <!-- Background -->
+    <div class="bg-image"></div>
+
+    <!-- Top Floating Link -->
+    <a href="https://discord.com/invite/WpKcCn9GvJ" target="_blank"
+        class="absolute top-6 hover:text-gray-300 transition-colors duration-300 animate-in text-sm md:text-base font-medium tracking-wide opacity-80 hover:opacity-100 flex items-center gap-2">
+        <i data-lucide="link" class="w-4 h-4"></i>
+        <span>Join: https://discord.com/invite/WpKcCn9GvJ</span>
+    </a>
+
+    <!-- Main Content Container -->
+    <main class="w-full max-w-2xl flex flex-col gap-6 relative z-10">
+
+        <!-- Bio Card -->
+        <div
+            class="glass-card rounded-3xl p-8 md:p-10 animate-in delay-100 hover:scale-[1.01] transition-transform duration-500 ease-out">
+            <div class="flex flex-col gap-4">
+                <!-- Header -->
+                <div>
+                    <h1
+                        class="text-5xl font-bold tracking-tight mb-2 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">
+                        saph</h1>
+                    <p class="text-gray-400 text-sm mono-text tracking-tight">
+                        known as: <span class="text-gray-200">saph</span> / <span class="text-gray-200">nash</span> /
+                        <span class="text-gray-200">meph</span> / <span class="text-gray-200">mhp</span>
+                    </p>
+                </div>
+
+                <!-- Divider -->
+                <div class="h-px w-full bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+
+                <!-- Content -->
+                <div class="space-y-4 text-gray-300 font-light leading-relaxed text-[15px] md:text-base">
+                    <p>
+                        I have experience with <span class="text-gray-200 font-medium">Lua</span>, <span
+                            class="text-gray-200 font-medium">C#</span>, <span
+                            class="text-gray-200 font-medium">C++</span>, and <span
+                            class="text-gray-200 font-medium">Python</span>, creating immersive experiences in Roblox
+                        Studio.
+                    </p>
+                    <p>
+                        Currently, I'm mastering building techniques in Roblox Studio, and in the future, I plan to
+                        expand into <span class="text-gray-200 font-medium">Blender</span> 3D modeling.
+                    </p>
+
+                    <!-- Email Copy Section -->
+                    <div class="pt-2 flex items-center gap-2 group cursor-pointer w-fit" onclick="copyEmail()">
+                        <div class="relative">
+                            <i data-lucide="mail"
+                                class="w-4 h-4 text-gray-400 group-hover:text-white transition-colors"></i>
+                            <div id="emailTooltip" class="tooltip">Copied!</div>
+                        </div>
+                        <span
+                            class="text-sm text-gray-400 group-hover:text-white transition-colors border-b border-transparent group-hover:border-gray-500">sapheria@saph.cc</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Buttons Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 w-full animate-in delay-200">
+
+            <!-- Discord Account Button -->
+            <a href="https://discord.com/users/1124976771352248401" target="_blank"
+                class="glass-surface px-6 py-4 group">
+                <div class="glass-surface__content">
+                    <i data-lucide="user" class="w-5 h-5 text-gray-300 group-hover:text-white transition-colors"></i>
+                    <span class="font-medium text-white">My Discord Account</span>
+                </div>
+            </a>
+
+            <!-- Roblox Account Button -->
+            <a href="https://www.roblox.com/users/7221710470/profile" target="_blank"
+                class="glass-surface px-6 py-4 group">
+                <div class="glass-surface__content">
+                    <i data-lucide="gamepad-2"
+                        class="w-5 h-5 text-gray-300 group-hover:text-white transition-colors"></i>
+                    <span class="font-medium text-white">My Roblox Account</span>
+                </div>
+            </a>
+
+            <!-- Roblox Group Button -->
+            <a href="https://www.roblox.com/communities/717074880/saph-P#!/about" target="_blank"
+                class="glass-surface px-6 py-4 group">
+                <div class="glass-surface__content">
+                    <i data-lucide="users" class="w-5 h-5 text-gray-300 group-hover:text-white transition-colors"></i>
+                    <span class="font-medium text-white">My Roblox Group <span
+                            class="text-xs opacity-70 font-light ml-1">(join plz)</span></span>
+                </div>
+            </a>
+
+            <!-- Discord Server Button -->
+            <a href="https://discord.com/invite/WpKcCn9GvJ" target="_blank" class="glass-surface px-6 py-4 group">
+                <div class="glass-surface__content">
+                    <i data-lucide="message-circle"
+                        class="w-5 h-5 text-gray-300 group-hover:text-white transition-colors"></i>
+                    <span class="font-medium text-white">My Discord Server</span>
+                </div>
+            </a>
+
+        </div>
+
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        function copyEmail() {
+            const email = "sapheria@saph.cc";
+            navigator.clipboard.writeText(email).then(() => {
+                const tooltip = document.getElementById('emailTooltip');
+                tooltip.classList.add('show-tooltip');
+                setTimeout(() => {
+                    tooltip.classList.remove('show-tooltip');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+            });
+        }
+    </script>
+</body>
+
+</html>
